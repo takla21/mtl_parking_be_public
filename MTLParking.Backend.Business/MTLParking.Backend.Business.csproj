@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MTLParking.Backend.Database\MTLParking.Backend.Database.csproj" />
+    <ProjectReference Include="..\MTLParking.Backend.ExternalApis\MTLParking.Backend.ExternalApis.csproj" />
+  </ItemGroup>
+
+</Project>

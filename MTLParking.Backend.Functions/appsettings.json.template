@@ -1,0 +1,41 @@
+{
+    "RequestsSignatureOptions": {
+        "Clients": [
+            {
+                "ClientId": "--CLIENT-ID--",
+                "ClientSecret": "--CLIENT-SECRET--",
+                "SignatureBodySourceComponents": [
+                    "Put body source components"
+                ]
+            }
+        ]
+    },
+    "Logging": {
+        "LogLevel": {
+            "Default": "Trace"
+        }
+    },
+    "Montreal": {
+        "BaseUrl": "https://donnees.montreal.ca"
+    },
+    "ParkingsResources":{
+        "Dataset" : "8ac6dd33-b0d3-4eab-a334-5a6283eb7940",
+        "Resource" : "52cecff0-2644-4258-a2d1-0c4b3b116117",
+        "FileName" : "signalisation_stationnement.geojson"
+    },
+    "StreetsResources":{
+        "Dataset" : "984f7a68-ab34-4092-9204-4bdfcca767c5",
+        "Resource" : "9d3d60d8-4e7f-493e-8d6a-dcd040319d8d",
+        "FileName" : "geobase.json"
+    },
+    "StreetsSidesResources":{
+        "Dataset" : "88493b16-220f-4709-b57b-1ea57c5ba405",
+        "Resource" : "16f7fa0a-9ce6-4b29-a7fc-00842c593927",
+        "FileName" : "gbdouble.json"
+    },
+    "Resilience": {
+        "MaxRetryAttempts": 5,
+        "Delay": "0:00:00.500",
+        "Timeout": "0:00:30"
+    }
+}

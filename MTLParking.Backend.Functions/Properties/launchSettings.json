@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "MTLParking.Backend": {
+      "commandName": "Project",
+      "commandLineArgs": "--port 7222",
+      "launchBrowser": false
+    }
+  }
+}

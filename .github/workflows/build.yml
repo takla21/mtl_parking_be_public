@@ -1,0 +1,85 @@
+# This workflow will build a .NET project
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
+
+name: .NET
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+env:
+  DOTNET_VERSION: '9.0.x' # set this to the dotnet version to useenv:
+
+permissions:
+  id-token: write
+  contents: write
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ env.DOTNET_VERSION }}
+
+    - name: Install GitVersion
+      uses: gittools/actions/gitversion/setup@v3.1.1
+      with:
+        versionSpec: '6.0.x'
+        includePrerelease: false
+        
+    - name: Determine Version
+      id: gitversion
+      uses: gittools/actions/gitversion/execute@v3.1.1
+      with:
+       useConfigFile: true
+    
+    - name: Set version
+      run: |
+        sed -i -e "s|--version--|${{ steps.gitversion.outputs.majorMinorPatch }}|g" ./MTLParking.Backend.Functions/AzureVersionService.cs
+
+    - name: Restore dependencies
+      run: dotnet restore
+      
+    - name: Build
+      run: | 
+        dotnet build --no-restore --configuration Release
+        dotnet publish ./MTLParking.Backend.Functions/MTLParking.Backend.Functions.csproj --configuration Release --output ./publish
+
+    - name: Run tests
+      run: dotnet test --no-restore
+
+    - name: Login to Azure
+      uses: azure/login@v2
+      with:
+        client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_B8C11404DEEA4E0ABFFD7E3CB4138176 }}
+        tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_836FF66844D548A1BD56FD4591E16298 }}
+        subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_AAB2CECF6A99473F9C685DAF197547F3 }}
+
+    - name: 'Run Azure Functions Action'
+      uses: Azure/functions-action@v1
+      id: fa
+      with:
+        app-name: 'mtl-parking-azfunc'
+        slot-name: 'Production'
+        package: ./publish
+
+    - name: Create release note
+      uses: ncipollo/release-action@v1
+      id: create_release
+      with:
+        prerelease: false
+        makeLatest: true
+        generateReleaseNotes: true
+        artifacts: ./publish
+        name: Release ${{ steps.gitversion.outputs.majorMinorPatch }}
+        tag: v${{ steps.gitversion.outputs.majorMinorPatch }}

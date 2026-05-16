@@ -1,0 +1,9 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "--STORAGE-CONNECTION--",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "ConfigurationConnectionString": "--CONFIGURATION-CONNECTION--",
+    "DatabaseConnectionString": "--COSMOSDB-CONNECTION--"
+  }
+}
